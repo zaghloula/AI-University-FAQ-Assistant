@@ -1,0 +1,27 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Generated SSL certificates and credentials
+nginx/certs/*
+!nginx/certs/.gitkeep
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Frontend
+node_modules/
+dist/
+build/
+
+# Runtime files
+uploads/
+logs/
+
+# IDE
+.vscode/
+.idea/

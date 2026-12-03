@@ -1,8 +1,15 @@
-# AI University FAQ Assistant
+# 🤖 AI University FAQ Assistant
 
 A distributed system for handling university FAQ queries with AI-powered responses. Built as a course project for Secure Distributed Systems. The system uses a microservices architecture with JWT authentication, message queues, encrypted file storage, and a centralized monitoring pipeline.
 
-## Architecture
+<p>
+  <img src="screenshots/1-login.png" width="49%">
+  <img src="screenshots/2-user-dashboard.png" width="49%">
+  <img src="screenshots/3-ai-chat.png" width="49%">
+  <img src="screenshots/5-admin-dashboard.png" width="49%">
+</p>
+
+## 🏗️ Architecture
 
 9 containers orchestrated with Docker Compose:
 
@@ -22,7 +29,7 @@ Network layout:
 - `public_net` — only Nginx is exposed to the host (ports 80, 443)
 - `internal_net` (`internal: true`) — all backend services, no direct public access
 
-## Security Features
+## 🔒 Security Features
 
 - JWT authentication with access + refresh tokens (HS256, configurable expiration)
 - Password hashing with bcrypt (12 rounds)
@@ -39,7 +46,7 @@ Network layout:
 - Security headers on all responses (HSTS, CSP, X-Frame-Options, X-Content-Type-Options)
 - Error handling hides stack traces in production mode
 
-## How to Run
+## 🚀 How to Run
 
 ```bash
 # 1. Set up environment
@@ -61,7 +68,7 @@ Access points:
 - API (HTTPS): https://localhost
 - Monitoring Dashboard: http://localhost:8081
 
-## API Endpoints
+## 🔌 API Endpoints
 
 | Service | Base Path | Key Endpoints |
 |---------|-----------|---------------|
@@ -74,7 +81,7 @@ Access points:
 All protected endpoints require `Authorization: Bearer <token>` header.
 Admin endpoints additionally require the `admin` role in the JWT payload.
 
-## Database
+## 🗄️ Database
 
 PostgreSQL 15 with the following tables:
 
@@ -88,7 +95,7 @@ PostgreSQL 15 with the following tables:
 
 Migrations are in `migrations/` and run automatically on first startup.
 
-## Message Queue
+## 📨 Message Queue
 
 ```
 Auth/FAQ Service  →  publishes event  →  RabbitMQ (topic exchange)
@@ -106,7 +113,7 @@ Events tracked: login success/failure, logout, registration, file uploads, AI qu
 
 RabbitMQ is configured with a custom user (no default guest account), credentials set via `.env`.
 
-## Testing
+## 🧪 Testing
 
 ```bash
 # Infrastructure tests (HTTPS, rate limiting, headers, port exposure)
@@ -119,7 +126,7 @@ python test_api.py
 python -m pytest tests/
 ```
 
-## Project Structure
+## 📁 Project Structure
 
 ```
 ├── app/                    # Auth Service (Flask)
